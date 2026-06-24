@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAILY_CALORIES_DIET_PLAN Predictor - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header class="page-header">
+        <div class="site-title"DAILY_CALORIES_DIET_PLAN Predictor</div>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </nav>
+    </header>
+
+    <section class="hero hero-home">
+        <div class="hero-text">
+            <span class="eyebrow">Your health, simplified</span>
+            <h1>Get smarter Daily Calories Diet Plan guidance with AI</h1>
+            <p>Track your calories, select the right diet plan, and receive healthy meal ideas in seconds.</p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('login') }}" class="btn">Login</a>
+                <a href="{{ url_for('register') }}" class="btn btn-secondary">Register</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Personalized Plans</h3>
+            <p>Receive calorie predictions based on real user data and select your target diet.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure Login</h3>
+            <p>Only registered email and password combinations can access the calorie tracker.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🍎</div>
+            <h3>Smart Nutrition</h3>
+            <p>Get diverse food recommendations updated every prediction for better variety.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>Clean UI</h3>
+            <p>Responsive pages built for fast access from desktop and mobile devices.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Fast & Easy</h3>
+            <p>Simple input form with instant AI-powered calorie and meal predictions.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🌱</div>
+            <h3>Multiple Diets</h3>
+            <p>Choose Veg, Non-Veg, or Vegan and get tailored meal suggestions instantly.</p>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>Sign Up</h4>
+                <p>Create an account with your email and password</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>Enter Details</h4>
+                <p>Share your age, gender, height, weight, and activity level</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>Get Results</h4>
+                <p>Receive personalized calorie count and meal recommendations</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h4>Predict Again</h4>
+                <p>Get new recommendations each time - diverse meals every prediction!</p>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Calorie Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="login-page">
+    <header class="page-header">
+        <div class="site-title">Calorie Predictor</div>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </nav>
+    </header>
+
+    <main class="page-center">
+        <section class="auth-card">
+            <div class="auth-panel auth-panel-left">
+                <h1>Welcome Back</h1>
+                <p>Login with your registered email to access the calorie prediction dashboard.</p>
+            </div>
+            <div class="auth-panel auth-panel-right">
+                <h2>Login</h2>
+                {% if message %}
+                    <div class="message">{{ message }}</div>
+                {% endif %}
+                <form id="login-form" action="{{ url_for('login') }}" method="post">
+                    <div class="input-box">
+                        <input type="email" name="email" placeholder="Email" required>
+                    </div>
+                    <div class="input-box">
+                        <input type="password" name="password" placeholder="Password" required>
+                    </div>
+                    <div class="button-row">
+                        <button class="primary-btn" type="submit">Login</button>
+                        <button class="secondary-btn" type="button" onclick="clearForm('login-form')">↺ Replace</button>
+                    </div>
+                </form>
+                <p class="small-text">
+                    <a href="{{ url_for('forgot_password') }}">Forgot Password?</a>
+                </p>
+                <p class="small-text">No account yet? <a href="{{ url_for('register') }}">Register here</a></p>
+            </div>
+        </section>
+    </main>
+    <script>
+        function clearForm(formId) {
+            const form = document.getElementById(formId);
+            if (form) {
+                form.reset();
+            }
+        }
+    </script>
+</body>
+
+</html>

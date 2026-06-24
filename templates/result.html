@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="result-page">
+    <header class="page-header">
+        <div class="site-title">Calorie Predictor</div>
+        <nav>
+            <a href="{{ url_for('predict') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </header>
+
+    <main class="page-center">
+        <section class="result-card">
+            <div class="result-header">
+                <h1>Prediction Result</h1>
+                <p class="result-subtitle">Your daily calorie requirement is:</p>
+                <div class="result-value">{{ calories }} kcal</div>
+            </div>
+            <div class="result-content">
+                <p class="result-food-title">Recommended Food Plan:</p>
+                <div class="result-plan">{{ food | safe }}</div>
+            </div>
+            <div class="result-footer">
+                <a class="btn" href="{{ url_for('predict') }}">Calculate Again</a>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Predictor Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header class="page-header">
+        <div class="site-title">Calorie Predictor</div>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </header>
+
+    <main class="page-center">
+        <section class="dashboard-card predictor-layout">
+            <div class="dashboard-heading">
+                <h1> Daily Calories Diet Plan Prediction</h1>
+                <p>Welcome back, <strong>{{ user }}</strong>. Use smart prediction to get tailored calorie guidance and food suggestions.</p>
+            </div>
+
+            {% if error %}
+                <div class="message">{{ error }}</div>
+            {% endif %}
+
+            <div class="predictor-grid">
+                <div class="predictor-form-panel">
+                    <form action="{{ url_for('predict') }}" method="post">
+                        <div class="input-box">
+                            <img src="{{ url_for('static', filename='images/age.jpg') }}" alt="Age">
+                            <input type="number" name="age" placeholder="Age (10–100)" min="10" max="100" required>
+                        </div>
+                        <div class="input-box">
+                            <img src="{{ url_for('static', filename='images/gender.jpg') }}" alt="Gender">
+                            <select name="gender" required>
+                                <option value="">Gender</option>
+                                <option value="1">Male</option>
+                                <option value="0">Female</option>
+                            </select>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-box small-input">
+                                <img src="{{ url_for('static', filename='images/height.jpg') }}" alt="Height">
+                                <input type="number" name="height" placeholder="Height (cm)" min="100" max="220" required>
+                            </div>
+                            <div class="input-box small-input">
+                                <img src="{{ url_for('static', filename='images/weight.jpg') }}" alt="Weight">
+                                <input type="number" name="weight" placeholder="Weight (kg)" min="25" max="200" required>
+                            </div>
+                        </div>
+                        <div class="input-box">
+                            <img src="{{ url_for('static', filename='images/activity level.jpg') }}" alt="Activity Level">
+                            <select name="activity" required>
+                                <option value="">Activity Level</option>
+                                <option value="0">🚶Low</option>
+                                <option value="1">🚴Medium</option>
+                                <option value="2">⚡High</option>
+                            </select>
+                        </div>
+                        <div class="input-box">
+                            <img src="{{ url_for('static', filename='images/Diet.jpg') }}" alt="Diet Preference">
+                            <select name="diet" required>
+                                <option value="">Diet Preference</option>
+                                <option value="0">🥬Veg</option>
+                                <option value="1">🍗Non-Veg</option>
+                                <option value="2">🌱 Vegan</option>
+                            </select>
+                        </div>
+                        <button type="submit">Predict Calories</button>
+                    </form>
+                </div>
+                <div class="predictor-info-panel">
+                    <div class="info-banner">
+                        <h2>Daily Calories Diet Plan  Prediction</h2>
+                        <p>Fast, accurate calorie suggestions driven by machine learning.</p>
+                    </div>
+                    <img src="{{ url_for('static', filename='images/C1.jpg') }}" alt="AI Calories Prediction" class="predictor-image">
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <strong>Smart</strong>
+                            <p>AI-powered calorie estimate</p>
+                        </div>
+                        <div class="info-card">
+                            <strong>Healthy</strong>
+                            <p>Balanced food recommendations</p>
+                        </div>
+                        <div class="info-card">
+                            <strong>Personal</strong>
+                            <p>Diet-specific guidance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
